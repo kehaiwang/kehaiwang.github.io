@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>矩形截面配筋计算（网页版）</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 输入区域 -->
+    <div class="input-section">
+      <div class="form-row">
+        <div class="form-item">
+          <span class="label">设计弯矩(kN·m)：</span>
+          <input type="number" id="bendingMoment" value="115" class="input-control">
+        </div>
+        <div class="form-item">
+          <span class="label">截面宽度(mm)：</span>
+          <input type="number" id="sectionWidth" value="250" class="input-control">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-item">
+          <span class="label">截面高度(mm)：</span>
+          <input type="number" id="sectionHeight" value="500" class="input-control">
+        </div>
+        <div class="form-item">
+          <span class="label">混凝土强度等级：</span>
+          <select id="concreteGrade" class="picker-control">
+            <option value="0">C25</option>
+            <option value="1" selected>C30</option>
+            <option value="2">C35</option>
+            <option value="3">C40</option>
+            <option value="4">C45</option>
+            <option value="5">C50</option>
+            <option value="6">C55</option>
+            <option value="7">C60</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-item">
+          <span class="label">受拉钢筋种类：</span>
+          <select id="tensileSteel" class="picker-control">
+            <option value="0" selected>HPB300</option>
+            <option value="1">HRB400HRBF400RRB400</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <span class="label">受拉钢筋直径：</span>
+          <select id="tensileDiameter" class="picker-control">
+            <option value="0">10mm</option>
+            <option value="1" selected>12mm</option>
+            <option value="2">14mm</option>
+            <option value="3">16mm</option>
+            <option value="4">18mm</option>
+            <option value="5">20mm</option>
+            <option value="6">22mm</option>
+            <option value="7">25mm</option>
+            <option value="8">28mm</option>
+            <option value="9">30mm</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-item">
+          <span class="label">受压钢筋种类：</span>
+          <select id="compressiveSteel" class="picker-control">
+            <option value="0" selected>HPB300</option>
+            <option value="1">HRB400HRBF400RRB400</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <span class="label">受压钢筋直径：</span>
+          <select id="compressiveDiameter" class="picker-control">
+            <option value="0">10mm</option>
+            <option value="1" selected>12mm</option>
+            <option value="2">14mm</option>
+            <option value="3">16mm</option>
+            <option value="4">18mm</option>
+            <option value="5">20mm</option>
+            <option value="6">22mm</option>
+            <option value="7">25mm</option>
+            <option value="8">28mm</option>
+            <option value="9">30mm</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-item">
+          <span class="label">受拉保护层厚度：</span>
+          <select id="tensileCover" class="picker-control">
+            <option value="0">30mm</option>
+            <option value="1">35mm</option>
+            <option value="2" selected>40mm</option>
+            <option value="3">50mm</option>
+            <option value="4">60mm</option>
+            <option value="5">70mm</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <span class="label">安全等级：</span>
+          <select id="safetyLevel" class="picker-control">
+            <option value="0">一级</option>
+            <option value="1" selected>二级</option>
+            <option value="2">三级</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 画布区域 -->
+    <div class="canvas-wrapper">
+      <canvas id="sectionCanvas" class="section-canvas"></canvas>
+    </div>
+
+    <!-- 按钮区域 -->
+    <div class="button-group">
+      <button id="calculateBtn" class="btn-calculate">计算</button>
+      <button id="redrawBtn" class="btn-redraw">重绘</button>
+      <button id="exitBtn" class="btn-exit">退出</button>
+    </div>
+
+    <div class="developer-info">
+      <p>王克海博士开发</p>
+      <p>作者微信号：235988147</p>
+    </div>
+
+    <!-- 结果区域 -->
+    <div class="result-section">
+      <div class="result-title">计算结果</div>
+      <div class="result-content">
+        <div class="result-item">受拉钢筋计算面积：<span id="calcTensileArea">0.00</span> cm²</div>
+        <div class="result-item">受拉钢筋实配面积：<span id="tensileSteelArea">0.00</span> cm²</div>
+        <div class="result-item">受拉钢筋数量：<span id="tensileSteelCount">0.00</span></div>
+        <div class="result-item">受压钢筋计算面积：<span id="calcCompressiveArea">0.00</span> cm²</div>
+        <div class="result-item">受压钢筋实配面积：<span id="compressiveSteelArea">0.00</span> cm²</div>
+        <div class="result-item">受压钢筋数量：<span id="compressiveSteelCount">0.00</span></div>
+        <div class="result-item">受压区高度：<span id="compressionHeight">0.00</span> mm</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="util.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

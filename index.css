@@ -1,0 +1,153 @@
+/* 基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  padding: 15px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 输入区域样式 */
+.input-section {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 48%;
+  margin-bottom: 15px;
+}
+
+.label {
+  font-size: 14px;
+  color: #333;
+  width: 45%;
+  line-height: 1.5;
+}
+
+.input-control, .picker-control {
+  width: 55%;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* 画布区域样式 */
+.canvas-wrapper {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.section-canvas {
+  border: 1px solid #eee;
+  border-radius: 5px;
+  width: 300px;
+  height: 300px;
+}
+
+/* 按钮区域样式 */
+.button-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.btn-calculate, .btn-redraw, .btn-exit {
+  width: 32%;
+  height: 40px;
+  line-height: 40px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-calculate {
+  background-color: #007aff;
+}
+
+.btn-redraw {
+  background-color: #ff9500;
+}
+
+.btn-exit {
+  background-color: #f53f3f;
+}
+
+/* 开发者信息 */
+.developer-info {
+  text-align: center;
+  margin: 15px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* 结果区域样式 */
+.result-section {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.result-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-item {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .form-item {
+    width: 100%;
+  }
+  
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .btn-calculate, .btn-redraw, .btn-exit {
+    width: 100%;
+  }
+}
